@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer World</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Courier New',Consolas,monospace;
+transition:.25s;
+}
+
+body{
+background:#0a0e14;
+color:#c9d1d9;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+body.light{
+background:#f0f2f5;
+color:#1a1f24;
+}
+
+.container{
+width:100%;
+max-width:680px;
+background:#11161d;
+border:1px solid #1f2937;
+border-radius:10px;
+padding:0;
+text-align:center;
+overflow:hidden;
+}
+
+body.light .container{
+background:#ffffff;
+border-color:#d8dde3;
+}
+
+.topbar{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:14px 18px;
+border-bottom:1px solid #1f2937;
+}
+
+body.light .topbar{
+border-bottom-color:#d8dde3;
+}
+
+.topbar-left{
+display:flex;
+gap:8px;
+}
+
+.toggle-btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:6px;
+height:28px;
+padding:0 10px;
+border-radius:6px;
+border:1px solid #1f2937;
+background:#0d1117;
+color:#c9d1d9;
+cursor:pointer;
+font-size:12px;
+font-weight:bold;
+font-family:'Courier New',Consolas,monospace;
+}
+
+body.light .toggle-btn{
+background:#f6f8fa;
+border-color:#d8dde3;
+color:#1a1f24;
+}
+
+.toggle-btn:hover{
+border-color:#39d353;
+color:#39d353;
+}
+
+body.light .toggle-btn:hover{
+border-color:#1a7f37;
+color:#1a7f37;
+}
+
+.topbar-title{
+font-size:14px;
+font-weight:bold;
+letter-spacing:2px;
+color:#39d353;
+}
+
+body.light .topbar-title{
+color:#1a7f37;
+}
+
+.topbar-right{
+width:48px;
+}
+
+.prompt-line{
+font-size:13px;
+color:#58a6ff;
+text-align:left;
+padding:20px 24px 0;
+opacity:.8;
+}
+
+.logo{
+font-size:34px;
+font-weight:bold;
+color:#39d353;
+margin:6px 0 6px;
+letter-spacing:1px;
+}
+
+body.light .logo{
+color:#1a7f37;
+}
+
+.cursor{
+display:inline-block;
+width:10px;
+height:24px;
+background:#39d353;
+margin-left:4px;
+vertical-align:middle;
+animation:blink 1s step-end infinite;
+}
+
+body.light .cursor{
+background:#1a7f37;
+}
+
+@keyframes blink{
+50%{opacity:0;}
+}
+
+.subtitle{
+font-size:14px;
+opacity:.8;
+margin-bottom:22px;
+padding:0 24px;
+}
+
+.section{
+padding:0 24px;
+text-align:left;
+}
+
+.card{
+border:1px solid #1f2937;
+border-radius:6px;
+background:#0d1117;
+padding:16px 18px;
+margin:14px 0;
+font-size:14px;
+line-height:1.8;
+}
+
+body.light .card{
+background:#f6f8fa;
+border-color:#d8dde3;
+}
+
+.card-label{
+font-size:11px;
+color:#58a6ff;
+letter-spacing:2px;
+margin-bottom:8px;
+}
+
+.card-price{
+display:inline-block;
+margin-top:10px;
+font-size:13px;
+color:#39d353;
+border:1px solid #1f2937;
+border-radius:4px;
+padding:4px 10px;
+}
+
+body.light .card-price{
+color:#1a7f37;
+border-color:#d8dde3;
+}
+
+.links{
+display:grid;
+gap:10px;
+padding:18px 24px 24px;
+}
+
+.links a{
+text-decoration:none;
+padding:14px;
+border-radius:6px;
+font-weight:bold;
+font-size:14px;
+border:1px solid #1f2937;
+color:#c9d1d9;
+background:#0d1117;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+}
+
+body.light .links a{
+background:#f6f8fa;
+border-color:#d8dde3;
+color:#1a1f24;
+}
+
+.links a:hover{
+border-color:#39d353;
+color:#39d353;
+}
+
+body.light .links a:hover{
+border-color:#1a7f37;
+color:#1a7f37;
+}
+
+.links a.primary{
+border-color:#39d353;
+color:#39d353;
+}
+
+body.light .links a.primary{
+border-color:#1a7f37;
+color:#1a7f37;
+}
+
+footer{
+padding:14px;
+border-top:1px solid #1f2937;
+font-size:12px;
+opacity:.6;
+}
+
+body.light footer{
+border-top-color:#d8dde3;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="topbar">
+<div class="topbar-left">
+<button class="toggle-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Toggle light or dark mode">🌙 Dark</button>
+<button class="toggle-btn" onclick="toggleLanguage()" id="lang-btn" aria-label="Toggle Arabic or English">AR / EN</button>
+</div>
+<div class="topbar-right"></div>
+</div>
+
+
+
+<div class="logo" id="logo">Computer World<span class="cursor"></span></div>
+
+<div class="subtitle" id="subtitle">
+Technology • AI • Programming • Cybersecurity
+</div>
+
+<div class="section">
+
+<div class="card" id="about">
+<div class="card-label" id="about-label">ABOUT US</div>
+Welcome to Computer World! On this page I share the information about the  technology, programming, artificial intelligence, cybersecurity, and digital innovation. Our mission is to share valuable information, practical knowledge, and useful resources to help you stay informed and inspired in the world of technology.. I also take on paid projects: reports, presentations, websites, and software, in English and Arabic.
+</div>
+
+<div class="card" id="services">
+<div class="card-label" id="services-label">SERVICES</div>
+<span id="services-list">> Technology & AI<br>> Programming<br>> Cybersecurity<br>> Reports<br>> PowerPoint Presentations<br>> Websites<br>> Software Projects</span>
+<div class="card-price" id="price-tag">$ Affordable prices</div>
+</div>
+
+</div>
+
+<div class="links">
+<a href="https://www.tiktok.com/@computer.world43" class="primary" target="_blank" id="contact-link"><i>💬</i><span id="contact-text">Contact me on TikTok</span></a>
+</div>
+
+<footer id="footer">
+© 2026 Computer World
+</footer>
+
+</div>
+
+<script>
+
+let arabic=false;
+
+function toggleTheme(){
+document.body.classList.toggle("light");
+const btn=document.getElementById("theme-btn");
+if(arabic){
+btn.innerHTML=document.body.classList.contains("light")?"🌙 ظلام":"☀️ ضوء";
+}else{
+btn.innerHTML=document.body.classList.contains("light")?"🌙 Dark":"☀️ Light";
+}
+}
+
+function toggleLanguage(){
+
+arabic=!arabic;
+
+if(arabic){
+
+document.documentElement.lang="ar";
+document.documentElement.dir="rtl";
+
+document.getElementById("promptline").innerHTML="~$ whoami";
+
+document.getElementById("logo").innerHTML="عالم الحاسوب<span class=\"cursor\"></span>";
+
+document.getElementById("subtitle").innerHTML=
+"التقنية • الذكاء الاصطناعي • البرمجة • الأمن السيبراني";
+
+document.getElementById("lang-btn").innerHTML="EN / AR";
+
+const tbtnAr=document.getElementById("theme-btn");
+tbtnAr.innerHTML=document.body.classList.contains("light")?"🌙 ظلام":"☀️ ضوء";
+
+document.getElementById("about").innerHTML=
+"<div class=\"card-label\" id=\"about-label\">من نحن</div>مرحبًا بكم في عالم الحاسوب! من خلال هذه الصفحة أشارك محتوى تقني، ونصائح في الذكاء الاصطناعي، ودروس برمجة، وأخبار الأمن السيبراني على تيك توك. كما أقدم خدمات مدفوعة: تقارير، عروض تقديمية، مواقع ويب، ومشاريع برمجية، باللغتين العربية والإنجليزية.";
+
+document.getElementById("services").innerHTML=
+"<div class=\"card-label\">الخدمات</div>"+
+"> التقنية والذكاء الاصطناعي<br>> البرمجة<br>> الأمن السيبراني<br>> التقارير<br>> عروض PowerPoint<br>> مواقع الويب<br>> المشاريع البرمجية"+
+"<div class=\"card-price\">$ أسعار مناسبة للجميع</div>";
+
+document.getElementById("contact-text").innerHTML="تواصل معي عبر تيك توك";
+
+document.getElementById("footer").innerHTML="© 2026 عالم الحاسوب";
+
+}else{
+
+document.documentElement.lang="en";
+document.documentElement.dir="ltr";
+
+
+
+document.getElementById("logo").innerHTML="Computer World<span class=\"cursor\"></span>";
+
+document.getElementById("subtitle").innerHTML=
+"Technology • AI • Programming • Cybersecurity";
+
+document.getElementById("lang-btn").innerHTML="AR / EN";
+
+const tbtnEn=document.getElementById("theme-btn");
+tbtnEn.innerHTML=document.body.classList.contains("light")?"🌙 Dark":"☀️ Light";
+
+document.getElementById("about").innerHTML=
+"<div class=\"card-label\">ABOUT US</div>Welcome to Computer World! On this page I share tech content, AI tips, programming tutorials, and cybersecurity news on TikTok. I also take on paid projects: reports, presentations, websites, and software, in English and Arabic.";
+
+document.getElementById("services").innerHTML=
+"<div class=\"card-label\">SERVICES</div>"+
+"> Technology & AI<br>> Programming<br>> Cybersecurity<br>> Reports<br>> PowerPoint Presentations<br>> Websites<br>> Software Projects"+
+"<div class=\"card-price\">$ Affordable prices</div>";
+
+document.getElementById("contact-text").innerHTML="Contact me on TikTok";
+
+document.getElementById("footer").innerHTML="© 2026 Computer World";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
